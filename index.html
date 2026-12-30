@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="description" content="Fit a matcha café into three tsubo, then find out what it's like to work in." />
+    <meta name="theme-color" content="#234e39" />
+    <meta name="apple-mobile-web-app-title" content="Chabako" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <link rel="icon" href="./bowl-192.png" />
+    <link rel="apple-touch-icon" href="./bowl-180.png" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <title>chabako 茶箱</title>
+    <script type="module" crossorigin src="./assets/index-B7V0S0xK.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-COPjn0ab.css">
+  </head>
+  <body>
+    <aside id="conflict" role="alert" hidden>Another tab changed this café. Saving here has stopped. <button id="reload">Load newer save</button></aside>
+    <div id="stage">
+      <canvas id="view" aria-label="A tiny café seen from above, like an open box"></canvas>
+      <div id="footprint" hidden aria-hidden="true"></div>
+      <div id="labels"></div>
+      <div id="bubbles" aria-hidden="true"></div>
+      <header id="hud" hidden>
+        <p><span>Takings</span><b id="takings">¥0</b></p>
+        <p><span>Time</span><b id="walked">9:00</b></p>
+        <p><span>Served</span><b id="served">0 of 5</b></p>
+      </header>
+      <nav aria-label="Game options">
+        <button id="preferences" type="button" aria-label="Game settings" title="Game settings"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 7h5m5 0h8M3 17h9m5 0h4"/><circle cx="10.5" cy="7" r="2.5"/><circle cx="14.5" cy="17" r="2.5"/></svg></button>
+        <button id="mute" type="button" aria-pressed="false">Mute</button>
+        <button id="pause" type="button" hidden>Pause</button>
+      </nav>
+      <div id="zoom" hidden><button aria-label="Zoom in" id="closer">+</button><button id="fit" aria-label="Fit café">100%</button><button aria-label="Zoom out" id="farther">−</button></div>
+      <div id="camera" hidden role="group" aria-label="Camera controls">
+        <button id="turnLeft" aria-label="Rotate left" title="Rotate left (Q)"><svg viewBox="0 0 24 24"><path d="M8 4 3 9l5 5M3 9h12a5 5 0 0 1 0 10h-4"/></svg></button>
+        <button id="turnRight" aria-label="Rotate right" title="Rotate right (E)"><svg viewBox="0 0 24 24"><path d="m16 4 5 5-5 5m5-5H9a5 5 0 0 0 0 10h4"/></svg></button>
+        <button id="immersive" title="Toggle recipe sidebar (I)" aria-pressed="false">Immersive</button>
+        <button id="cinema" title="Hide interface (C). Click to return.">Cinema</button>
+        <button id="full" title="Fullscreen (F)" aria-label="Fullscreen"><svg viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></button>
+      </div>
+      <button id="orderSlip" hidden title="Show full recipe (I)"></button>
+      <div id="hoverTip" role="tooltip" hidden></div>
+      <div id="ghost" hidden></div>
+      <p id="message" role="status"></p>
+    </div>
+    <main id="side">
+      <button id="handle" aria-expanded="false" aria-controls="panel" hidden></button>
+      <div id="panel"></div>
+      <div id="hands" hidden>
+        <canvas id="closeup" aria-hidden="true"></canvas>
+        <div id="instructions"><p id="hint" role="status"></p><div id="pair"></div></div>
+      </div>
+    </main>
+    <dialog id="settings" aria-labelledby="settingsTitle">
+      <form method="dialog">
+        <h2 id="settingsTitle">Game settings</h2>
+        <label>Graphics<select id="quality"><option value="auto">Automatic</option><option value="low">Low</option><option value="medium">Medium</option><option value="high">High</option><option value="battery">Battery saver</option></select></label>
+        <p id="renderInfo"></p>
+        <label class="check"><input type="checkbox" id="tactile"/>Place ice and trace cream next shift</label>
+        <label class="check" id="buzzRow"><input type="checkbox" id="buzz"/>Touch vibrations</label>
+        <section id="offline" hidden><p id="network" role="status"></p><button id="retry" type="button" hidden>Retry download</button><button id="install" type="button" hidden>Install Chabako</button><p id="installHelp"></p></section>
+        <details><summary>Camera & controls</summary><p>Scroll or pinch to zoom. Drag the floor to pan. Tap the percentage to reset. Use Q/E to turn, I for immersive play, C for cinema, F for fullscreen and Esc to return.</p><p>Walk with WASD or use 1–6 to go to a station. Hold Space to pour. Alternate A and D to whisk. M mutes and P pauses.</p></details>
+        <button class="primary">Done</button>
+      </form>
+    </dialog>
+  </body>
+</html>
